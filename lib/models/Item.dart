@@ -1,14 +1,16 @@
+import 'package:get/get.dart';
+
 class Item {
   String name;
   String amount;
-  bool isCompleted;
+  RxBool isCompleted;
 
-  Item(this.name, this.amount, this.isCompleted);
+  Item(this.name, this.amount, bool isCompleted) : isCompleted = isCompleted.obs;
 
   Map toJson() => {
     "name": name,
     "amount": amount,
-    "isCompleted": isCompleted,
+    "isCompleted": isCompleted.value,
   };
 
   factory Item.fromJson(Map json) {

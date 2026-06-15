@@ -15,12 +15,19 @@ class AllListsWidget extends StatelessWidget {
             .map(
               (list) => SizedBox(
                 width: 200,
-                child: Card(
-                  child: ListTile(
-                    title: Text(list.name),
-                    subtitle: Text(list.time.toString()),
+                child: GestureDetector(
+                  onTap: () {
+                    Get.toNamed("/list/${list.name}");
+                  },
+
+                  child: Card(
+                    child: ListTile(
+                      title: Text(list.name),
+                      subtitle: Text(list.time.toString()),
+                    ),
                   ),
-                )
+                ) 
+                
               )
                 
             ).toList(),

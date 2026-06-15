@@ -1,5 +1,4 @@
 import 'package:first_course_project/models/ShoppingList.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
@@ -31,6 +30,19 @@ class ListController {
     _save();
   }
 
+  void changeCompleted(String listName, String itemName) {
+    final list = lists.firstWhere(
+      (list) => list.name == listName,
+    );
+    final item = list.items.firstWhere(
+      (item) => item.name == itemName,
+    );
+    item.isCompleted.value = !item.isCompleted.value;
+
+    lists.refresh();
+    _save();
+  }
+
   void delete(ShoppingList list) {
     lists.remove(list);
     lists.refresh();
@@ -38,4 +50,5 @@ class ListController {
   }
 
   int get size => lists.length;
+  
 }

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'routes/HomePage.dart';
 import 'routes/NewListPage.dart';
 import 'routes/AllListsPage.dart';
+import 'routes/ListPage.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'Bindings.dart';
 
@@ -29,6 +30,11 @@ Future<void> main() async {
           page: () => AllListsPage(), 
           binding: ShoppingListBinding(),
         ),
+        GetPage(
+          name: "/list/:name",
+          page: () => ListPage(),
+          binding: ShoppingListBinding(),
+        )
       ],
     ),
   );

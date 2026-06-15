@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'routes/HomePage.dart';
+import 'routes/NewListPage.dart';
+import 'routes/AllListsPage.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 
-void main() {
+Future<void> main() async {
+  await Hive.initFlutter();
+  await Hive.openBox("storage");
+  
   runApp(
-    MaterialApp(
-      home: HomeScreen()
+    GetMaterialApp(
+      initialRoute: "/",
+      getPages: [
+        GetPage(name: "/", page: () => HomePage()),
+        GetPage(name: "/new", page: () => NewListPage()),
+        GetPage(name: "/all", page: () => AllListsPage()),
+      ],
     ),
   );
 }
 
-class HomeScreen extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Text("Hello world!")
-    );
-  }
-}

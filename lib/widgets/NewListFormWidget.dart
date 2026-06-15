@@ -1,9 +1,13 @@
+import 'package:first_course_project/controllers/ListController.dart';
+import 'package:first_course_project/models/Item.dart';
+import 'package:first_course_project/models/ShoppingList.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 
 class NewListFormWidget extends  StatelessWidget {
   static final _formKey = GlobalKey<FormBuilderState>();
+  final listController = Get.find<ListController>();
   final fields;
 
   NewListFormWidget(): fields = <int>[0].obs;
@@ -18,9 +22,30 @@ class NewListFormWidget extends  StatelessWidget {
     }
   }
 
+  List<Item> getItems() {
+    List<Item> items = [];
+
+    for (var id in fields) {
+      String name = _formKey.currentState!.value["item_${id}_name"];
+      String amount = _formKey.currentState!.value["item_${id}_amount"];
+      Item item = Item(name, amount, false);
+      items.add(item);
+    }
+
+    return items;
+  }
+
   void _submit() {
-    _formKey.currentState?.saveAndValidate();
-    print(_formKey.currentState?.value);
+    if(_formKey.currentState!.saveAndValidate()) {
+      ShoppingList list = ShoppingList(
+        _formKey.currentState!.value["name"], 
+        DateTime.now(),
+        getItems()
+      );
+
+      listController.add(list);
+      _formKey.currentState?.reset();
+    }
   }
 
   @override

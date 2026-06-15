@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/AllListsWidget.dart';
 
 class AllListsPage extends StatelessWidget {
 
@@ -9,6 +10,7 @@ class AllListsPage extends StatelessWidget {
         body: Column(
           children: [
             Text("All shopping lists"),
+            AllListsWidget()
           ],
         )
       )

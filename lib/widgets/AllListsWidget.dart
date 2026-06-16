@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/ListController.dart';
+import '../Breakpoints.dart';
 
 class AllListsWidget extends StatelessWidget {
   final listController = Get.find<ListController>();
-  
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+
     return(
-      Expanded(child: 
-        LayoutBuilder(
+      Expanded(
+        child: LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
             return SizedBox(
               height: constraints.maxHeight,
@@ -25,30 +27,56 @@ class AllListsWidget extends StatelessWidget {
                         )
                       ],
                     )
-                  : ListView(
-                    children: listController.lists.reversed
-                      .map(
-                        (list) => SizedBox(
-                          width: 200,
-                          child: GestureDetector(
-                            onTap: () {
-                              Get.toNamed("/list/${list.id}");
-                            },
-                            child: Card(
-                              child: ListTile(
-                                title: Text(list.name),
-                                subtitle: Text(list.time.toString()),
-                                trailing: IconButton(
-                                  onPressed: () => listController.delete(list), 
-                                  icon: Icon(Icons.delete)
+                  : width > Breakpoints.tablet
+                    ? GridView.count(
+                      crossAxisCount: 2,
+                      childAspectRatio: 4.5,
+                      children: listController.lists.reversed
+                        .map(
+                          (list) => SizedBox(
+                            width: 200,
+                            child: GestureDetector(
+                              onTap: () {
+                                Get.toNamed("/list/${list.id}");
+                              },
+                              child: Card(
+                                child: ListTile(
+                                  title: Text(list.name),
+                                  subtitle: Text(list.time.toString()),
+                                  trailing: IconButton(
+                                    onPressed: () => listController.delete(list), 
+                                    icon: Icon(Icons.delete)
+                                  ),
                                 ),
                               ),
-                            ),
-                          ) 
-                        )
-                      ).toList(),
-                    )
-                )
+                            ) 
+                          )
+                        ).toList()
+                      )
+                    : ListView(
+                      children: listController.lists.reversed
+                        .map(
+                          (list) => SizedBox(
+                            width: 200,
+                            child: GestureDetector(
+                              onTap: () {
+                                Get.toNamed("/list/${list.id}");
+                              },
+                              child: Card(
+                                child: ListTile(
+                                  title: Text(list.name),
+                                  subtitle: Text(list.time.toString()),
+                                  trailing: IconButton(
+                                    onPressed: () => listController.delete(list), 
+                                    icon: Icon(Icons.delete)
+                                  ),
+                                ),
+                              ),
+                            ) 
+                          )
+                        ).toList(),
+                      )
+              )
             );
           }
         )

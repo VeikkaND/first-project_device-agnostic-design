@@ -31,7 +31,7 @@ Future<void> main() async {
           binding: ShoppingListBinding(),
         ),
         GetPage(
-          name: "/list/:name",
+          name: "/list/:id",
           page: () => ListPage(),
           binding: ShoppingListBinding(),
         )

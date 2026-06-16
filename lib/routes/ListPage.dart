@@ -9,12 +9,13 @@ class ListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var name = Get.parameters["name"];
+    var id = Get.parameters["id"];
     final shoppingList = listController.lists.firstWhere(
-      (list) => list.name == name
+      (list) => list.id == id
     );
     ShoppingList list = ShoppingList(
-      shoppingList.name, 
+      shoppingList.name,
+      shoppingList.id, 
       shoppingList.time, 
       shoppingList.items
     );

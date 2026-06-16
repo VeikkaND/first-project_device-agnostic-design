@@ -17,7 +17,7 @@ class AllListsWidget extends StatelessWidget {
                 width: 200,
                 child: GestureDetector(
                   onTap: () {
-                    Get.toNamed("/list/${list.name}");
+                    Get.toNamed("/list/${list.id}");
                   },
 
                   child: Card(

@@ -4,6 +4,7 @@ import 'package:first_course_project/models/ShoppingList.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
+import 'package:uuid/uuid.dart';
 
 class NewListFormWidget extends  StatelessWidget {
   static final _formKey = GlobalKey<FormBuilderState>();
@@ -37,8 +38,10 @@ class NewListFormWidget extends  StatelessWidget {
 
   void _submit() {
     if(_formKey.currentState!.saveAndValidate()) {
+      var uuid = Uuid();
       ShoppingList list = ShoppingList(
-        _formKey.currentState!.value["name"], 
+        _formKey.currentState!.value["name"],
+        uuid.v1(),
         DateTime.now(),
         getItems()
       );

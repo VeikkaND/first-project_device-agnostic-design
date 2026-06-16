@@ -12,6 +12,7 @@ class HomePage extends StatelessWidget {
       child: Center(
         child: Column(
           children: [
+            Text("Shopping List Manager"),
             if(listController.size > 0) 
               Text("${listController.size} lists created"),
             ElevatedButton(

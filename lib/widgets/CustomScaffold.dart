@@ -7,18 +7,18 @@ class CustomScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Shopping list manager"),
-        actions: [
-          
-        ],
-      ),
+      appBar: AppBar(),
       body: Center(
-        child: SizedBox(
-          width: 960,
-          child: child,
-        ),
+        child: Padding(
+          padding: EdgeInsets.all(15.0),
+          child: SizedBox(
+            width: 960,
+            child: child,
+          ),
+        )
+        
       ),
     );
   }

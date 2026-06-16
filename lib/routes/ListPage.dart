@@ -21,34 +21,42 @@ class ListPage extends StatelessWidget {
     );
 
     return CustomScaffold (
-      child: Column(
+      child:
+      Column(
         children: [
           Text(list.name),
           Text("Created at: ${list.time.toString()}"),
-          SizedBox(
-            height: 400,
-            child: ListView(
-              children: list.items
-                .map(
-                  (item) => Card(
-                    child: ListTile(
-                      title: Text(item.name),
-                      subtitle: Text(item.amount),
-                      trailing: Obx(
-                        () => Checkbox(
-                          value: item.isCompleted.value,
-                          onChanged: (_) {
-                            listController.changeCompleted(
-                              list.name, 
-                              item.name
-                            );
-                          }
-                        ),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) {
+                return SizedBox(
+                  height: constraints.maxHeight,
+                  child: ListView(
+                    children: list.items
+                      .map(
+                        (item) => Card(
+                          child: ListTile(
+                            title: Text(item.name),
+                            subtitle: Text(item.amount),
+                            trailing: Obx(
+                              () => Checkbox(
+                                value: item.isCompleted.value,
+                                onChanged: (_) {
+                                  listController.changeCompleted(
+                                    list.name, 
+                                    item.name
+                                  );
+                                }
+                              ),
+                            )
+                          ),
+                        )
                       )
-                    ),
-                  ))
-                .toList()
-            )
+                      .toList()
+                  )
+                );
+              }
+            ),
           )
         ],
       ),

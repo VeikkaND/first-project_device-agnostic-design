@@ -6,6 +6,7 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
+import '../Breakpoints.dart';
 
 class NewListFormWidget extends  StatelessWidget {
   static final _formKey = GlobalKey<FormBuilderState>();
@@ -56,11 +57,12 @@ class NewListFormWidget extends  StatelessWidget {
   @override
   Widget build(BuildContext context) {
     DateTime time = DateTime.now();
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+
     return FormBuilder(
       key: _formKey,
-      child: SizedBox(
-        height: 500,
-        child: Column(
+      child: Column(
           children: [
             Text("New shopping list"),
             FormBuilderTextField(
@@ -72,51 +74,75 @@ class NewListFormWidget extends  StatelessWidget {
                 labelText: "List name (required)"
               ),
             ),
-            Obx(
-              () => ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight: 300
-                ),
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    ...fields.map(
-                      (id) => Row(
-                        children: [
-                          Expanded(
-                            child: FormBuilderTextField(
-                              name: "item_${id}_name",
-                              autovalidateMode: AutovalidateMode.always,
-                              validator: FormBuilderValidators.required(),
-                              decoration: InputDecoration(
-                                labelText: "Item name (required)"
-                              ),
+            Expanded(
+                child: LayoutBuilder(
+                  builder: (BuildContext context, BoxConstraints constraints) {
+                    return SizedBox(
+                      height: constraints.maxHeight,
+                      child: Obx(
+                        () => ListView(
+                          shrinkWrap: true,
+                          children: [
+                            ...fields.map(
+                              (id) => Row(
+                                spacing: width < Breakpoints.tablet
+                                ? 25
+                                : 75,
+                                children: [
+                                  Expanded(
+                                    flex: 7,
+                                    child: FormBuilderTextField(
+                                      name: "item_${id}_name",
+                                      autovalidateMode: AutovalidateMode.always,
+                                      validator: FormBuilderValidators.required(),
+                                      decoration: InputDecoration(
+                                        labelText: "Item name (required)",
+                                        helperText: " ",
+                                      ),
+                                    )
+                                  ),
+                                  Expanded(
+                                    flex: 3,
+                                    child: FormBuilderTextField(
+                                      name: "item_${id}_amount",
+                                      decoration: InputDecoration(
+                                        labelText: "Amount (optional)",
+                                        helperText: " ",
+                                      ),
+                                    )
+                                  ),
+                                ],
+                              )
                             )
-                          ),
-                          Expanded(
-                            child: FormBuilderTextField(
-                              name: "item_${id}_amount",
-                              decoration: InputDecoration(
-                                labelText: "Amount (optional)"
-                              ),
-                            )
-                          ),
-                        ],
+                          ],
+                        ),
                       )
-                    )
-                  ],
+                    );
+                  }
                 )
-              )
             ),
-            Row(children: [
-              ElevatedButton(onPressed: _addField, child: Text("Add")),
-              ElevatedButton(onPressed: _removeField, child: Text("Remove")),
-              ],
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 15.0),
+              child: Row(
+                spacing: 15,
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: _addField,
+                    icon: Icon(Icons.add),
+                    label: Text("New item")
+                  ),
+                  ElevatedButton.icon(
+                    onPressed: _removeField, 
+                    icon: Icon(Icons.remove),
+                    label: Text("Remove item")
+                  ),
+                ],
+              ),
             ),
+            
             ElevatedButton(onPressed: _submit, child: Text("Create"))
           ],
         )
-      )
     );
   }
 }

@@ -18,7 +18,8 @@ Future<void> main() async {
       getPages: [
         GetPage(
           name: "/", 
-          page: () => HomePage()
+          page: () => HomePage(),
+          binding: ShoppingListBinding(),
         ),
         GetPage(
           name: "/new", 

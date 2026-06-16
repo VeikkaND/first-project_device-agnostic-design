@@ -10,28 +10,41 @@ class AllListsWidget extends StatelessWidget {
     return(
       SizedBox(
         height: 400,
-        child: ListView(
-          children: listController.lists
-            .map(
-              (list) => SizedBox(
-                width: 200,
-                child: GestureDetector(
-                  onTap: () {
-                    Get.toNamed("/list/${list.id}");
-                  },
-
-                  child: Card(
-                    child: ListTile(
-                      title: Text(list.name),
-                      subtitle: Text(list.time.toString()),
-                    ),
-                  ),
-                ) 
-                
+        child: Obx(
+          () => listController.size == 0 
+            ? Column(
+                children: [
+                  Text("No lists"),
+                  ElevatedButton(
+                    onPressed: () => Get.toNamed("/new"), 
+                    child: const Text("Create a list")
+                  )
+                ],
               )
-                
-            ).toList(),
-        )
+            : ListView(
+              children: listController.lists
+                .map(
+                  (list) => SizedBox(
+                    width: 200,
+                    child: GestureDetector(
+                      onTap: () {
+                        Get.toNamed("/list/${list.id}");
+                      },
+                      child: Card(
+                        child: ListTile(
+                          title: Text(list.name),
+                          subtitle: Text(list.time.toString()),
+                          trailing: IconButton(
+                            onPressed: () => listController.delete(list), 
+                            icon: Icon(Icons.delete)
+                          ),
+                        ),
+                      ),
+                    ) 
+                  )
+                ).toList(),
+              )
+          )
       )
     );
   }
